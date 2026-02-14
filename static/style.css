@@ -1,0 +1,248 @@
+body{
+    background:#f2f2f2;
+    font-family:Alice;
+}
+
+.box{
+    width:400px;
+    margin:100px auto;
+    background:white;
+    padding:20px;
+    text-align:center;
+    border-radius:8px;
+}
+
+input,textarea,select,button{
+    width:90%;
+    margin:10px;
+    padding:10px;
+}
+
+button{
+    background:green;
+    color:white;
+    border:none;
+}
+.task-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:8px;
+}
+
+.task-row input{
+    flex:1;
+}
+
+.task-input{
+    padding:10px;
+    border:1px solid #999;
+    border-radius:5px;
+    resize: vertical; /* user can resize */
+}
+
+.task-input:focus{
+    border:2px solid #007bff;
+    background:#ffffff;
+    outline:none;
+}
+
+.task-row{
+    display: flex;
+    flex-direction: column;   /* Stack items vertically */
+    gap: 6px;
+    margin-bottom: 15px;
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.task-row input,
+.task-row textarea{
+    width: 100%;
+    font-size: 14px;
+}
+
+.wide{
+    min-width: 220px;
+    max-width: 350px;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+table{
+    table-layout: auto;
+}
+
+td{
+    vertical-align: top;
+}
+.success-box {
+    background: #d4edda;
+    color: #155724;
+    padding: 10px;
+    text-align: center;
+    border-radius: 5px;
+    margin: 10px auto;
+    width: 60%;
+    font-weight: bold;
+}
+/* ---------------- GENERAL ---------------- */
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    /* Background Image */
+    background: url("/static/background.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+
+/* ---------------- LOGIN BOX ---------------- */
+
+.box {
+
+    width: 350px;
+
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.9);
+
+    margin: 120px auto;
+
+    text-align: center;
+
+    border-radius: 10px;
+
+    box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+}
+
+
+/* ---------------- LOGO ---------------- */
+
+.logo {
+
+    width: 120px;
+
+    margin-bottom: 15px;
+}
+
+
+/* ---------------- FORM ELEMENTS ---------------- */
+
+.box input,
+.box select,
+.box button {
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin: 10px 0;
+
+    font-size: 15px;
+
+    border-radius: 5px;
+
+    border: 1px solid #ccc;
+
+    box-sizing: border-box;
+}
+
+
+/* Remove default select arrow styling (optional) */
+.box select {
+    background-color: white;
+}
+
+
+/* ---------------- BUTTON ---------------- */
+
+.box button {
+
+    background-color: #007BFF;
+
+    color: white;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+
+.box button:hover {
+
+    background-color: #0056b3;
+}
+
+
+/* ---------------- ERROR / SUCCESS ---------------- */
+
+.error {
+    color: red;
+    margin-top: 10px;
+}
+
+.success {
+    color: green;
+    margin-top: 10px;
+}
+.top-bar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: #f2f2f2;
+    border-bottom: 2px solid #ccc;
+}
+
+.top-bar .right a{
+    margin-left: 10px;
+    padding: 8px 14px;
+    text-decoration: none;
+    border-radius: 5px;
+    background: #3498db;
+    color: white;
+}
+
+.top-bar .right a.red{
+    background: #e74c3c;
+}
+.wide{
+    min-width: 250px;
+    white-space: pre-line;
+}
+/* Admin Dashboard Font Color */
+body.admin-page,
+body.admin-page h2,
+body.admin-page th,
+body.admin-page td,
+body.admin-page a {
+    color: white;
+}
+.admin-page table{
+    background: rgba(0,0,0,0.6);
+}
+/* Force White Text in Admin Dashboard */
+
+body.admin-page,
+body.admin-page * {
+    color: white !important;
+}
+
+/* Table background for visibility */
+body.admin-page table {
+    background: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Table borders */
+body.admin-page th,
+body.admin-page td {
+    border: 1px solid white !important;
+}

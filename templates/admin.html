@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="admin_page">
+
+<div class="top-bar">
+
+    <div class="left">
+        <h2>Admin Portal - {{ admin_name }}</h2>
+    </div>
+
+    <div class="right">
+
+        <a href="/change_password" class="btn">Change Password</a>
+
+        <a href="/logout" class="btn red">Logout</a>
+
+    </div>
+
+</div>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th class="wide">Time Slot</th>
+    <th class="wide">Task</th>
+    <th class="wide">Completed</th>
+    <th class="wide">Ongoing</th>
+    <th class="wide">Challenges</th>
+    <th>Date</th>
+    <th>Action</th>
+</tr>
+
+
+
+{% for row in data %}
+
+<tr>
+
+<td>{{row[0]}}</td> <!-- ID -->
+<td>{{row[1]}}</td> <!-- Name -->
+<td>{{row[2] | safe}}</td> <!-- Time -->
+<td>{{row[3] | safe}}</td> <!-- Task -->
+<td>{{row[4]}}</td> <!-- Completed -->
+<td>{{row[5]}}</td> <!-- Ongoing -->
+<td>{{row[6]}}</td> <!-- Challenges -->
+<td>{{row[7]}}</td> <!-- Date -->
+
+<td>
+<a href="/delete/{{row[0]}}"
+   onclick="return confirm('Delete this entry?')">
+   ❌ Delete
+</a>
+</td>
+
+</tr>
+
+
+{% endfor %}
+
+</table>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Member</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Welcome: {{name}}</h2>
+<h3>Submit Your Daily Update</h3>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="success-box">
+      {{ messages[0] }}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+<!-- Success Message -->
+<p class="success">{{success}}</p>
+
+
+<form method="post" id="taskForm">
+
+<input type="date" name="date" required>
+
+<h4>Work Time & Tasks</h4>
+
+<div id="tasks">
+
+<div class="task-row">
+    <label>From</label>
+    <input type="time" name="start_time[]" required>
+    <label>To</label>
+    <input type="time" name="end_time[]" required>
+
+<textarea name="task[]"
+          placeholder="Task Description"
+          class="task-input"
+          rows="2"
+          required></textarea>
+
+
+<button type="button" onclick="removeTask(this)">❌</button>
+
+</div>
+
+</div>
+
+
+<button type="button" onclick="addTask()">➕ Add Task</button>
+
+
+<textarea name="completed" placeholder="Completed Work"></textarea>
+
+<textarea name="ongoing" placeholder="Ongoing Work"></textarea>
+
+<textarea name="challenges" placeholder="Challenges / Pending"></textarea>
+
+
+<br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+
+
+<div class="btn-group">
+
+<a href="/member" class="btn">Back</a>
+
+<a href="/logout" class="btn red">Logout</a>
+
+</div>
+
+
+</div>
+<script>
+document.getElementById("taskForm").onsubmit = function(){
+
+    let starts = document.getElementsByName("start_time[]");
+    let ends = document.getElementsByName("end_time[]");
+
+    for(let i=0;i<starts.length;i++){
+
+        if(starts[i].value >= ends[i].value){
+            alert("End time must be after start time!");
+            return false;
+        }
+    }
+
+    return true;
+};
+
+function addTask(){
+
+    let div = document.createElement("div");
+
+    div.className = "task-row";
+
+    div.innerHTML = `
+        <input type="time" name="start_time[]" required>
+        <input type="time" name="end_time[]" required>
+        <textarea name="task[]"
+          placeholder="Task Description"
+          class="task-input"
+          rows="2"
+          required></textarea>
+
+        <button type="button" onclick="removeTask(this)">❌</button>
+    `;
+
+    document.getElementById("tasks").appendChild(div);
+}
+
+
+function removeTask(btn){
+    btn.parentElement.remove();
+}
+
+</script>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="success-box">
+      {{ messages[0] }}
+    </div>
+  {% endif %}
+{% endwith %}
+
+</body>
+</html>
